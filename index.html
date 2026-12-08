@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>INSCIENCE — робимо науку видимою</title>
   <meta name="description" content="INSCIENCE популяризує науку і доказову медицину та робить українських вчених і лікарів видимими.">
-  <link rel="stylesheet" href="styles.css?v=42">
+  <link rel="stylesheet" href="styles.css?v=126">
   <!-- приховані стани появи — лише коли працює скрипт (без JS увесь вміст видно одразу) -->
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -60,7 +60,36 @@
 <main id="main" tabindex="-1">
 
 <!-- ============ 1. HERO ============ -->
-<section class="hero" id="top" data-theme="blue">
+<!-- Hero (скопійовано з skytskyi.github.io/inscience): текст зліва, колаж із фото й форм справа. Попередній sticky-hero лишається в розмітці прихованим -->
+<section class="shero" id="top" data-theme="blue">
+ <div class="shero__sticky">
+  <div class="shero__dome" aria-hidden="true"></div>
+  <div class="shero__in wrap">
+    <div class="shero__text">
+      <h1 class="shero__h1">Робимо <svg class="shero__star" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FC80ED" d="M50 0 C55 30 70 45 100 50 C70 55 55 70 50 100 C45 70 30 55 0 50 C30 45 45 30 50 0Z"/></svg><br>науку<br>доступною</h1>
+      <div class="shero__lead">
+        <p>Громадська організація, яка з 2018 року популяризує науку і доказову медицину та робить українських вчених і лікарів видимими.</p>
+        <div class="shero__ctas">
+          <a href="#projects" class="btn btn--xl btn--lime">Наші проєкти</a>
+          <a href="#about" class="btn btn--xl btn--ghost-light">Більше про нас</a>
+        </div>
+      </div>
+    </div>
+    <div class="shero__art">
+      <div class="shero__collage" aria-hidden="true">
+        <img data-k=".05" src="assets/hero-sky/f2e12c310c27d85c86a91971eed54048.svg" alt="" style="left:27%;top:8%;width:61%">
+        <img data-k=".14" src="assets/hero-sky/c1bc9e31d0e39299cbf6691923415340.svg" alt="" style="left:5%;top:0;width:31%">
+        <img data-k=".09" src="assets/hero-sky/2cff3671010ac522c5dc7d0d50f8b52d.svg" alt="" style="left:48.5%;top:48.5%;width:51.5%">
+        <img data-k=".03" src="assets/hero-sky/63c4b88337de5c6ff89562a80871cbb1.svg" alt="" style="left:5%;top:64.5%;width:42%">
+        <img data-k="0" class="shero__photo" src="assets/hero-sky/hero-photo-mirrored.jpg" alt="" style="left:7%;top:21%;width:66%">
+        <img data-k=".2" src="assets/hero-sky/097109b0cb5ea6d470bba199a732de12.svg" alt="" style="left:84%;top:30%;width:16%">
+      </div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<section class="hero" data-theme="blue" hidden>
   <!-- Hero закріплений на два екрани: знизу підіймається лаймовий пагорб і перефарбовує логотип у синій -->
   <div class="hero__sticky">
     <!-- Прихована наука: великі форми ілюстрацій тон-в-тон (svg поля й лупу з шарами ілюстрацій будує скрипт) -->
@@ -69,9 +98,8 @@
     </div>
 
     <div class="hero__content wrap">
-      <h1 class="sr-only">INSCIENCE — робимо науку видимою</h1>
 
-      <div class="hero__logo" aria-hidden="true">
+      <div class="hero__logo" aria-hidden="true" hidden>
         <span class="hero__wm"></span>
         <span class="hero__slot">
           <!-- око: зіниця — окремий шар, щоб дивитися за курсором (форма та сама, що #i-eye) -->
@@ -87,7 +115,7 @@
       </div>
 
       <div class="hero__bottom">
-        <p class="hero__claim">Робимо<br>науку<br>видимою.</p>
+        <h1 class="hero__claim">Робимо <svg class="hero__star" viewBox="0 0 230 230" aria-hidden="true"><path fill="currentColor" d="M74.704 59.0697L90.1617 17.2859C98.6849 -5.76198 131.315 -5.76198 139.838 17.2859L155.296 59.0697C157.969 66.3069 163.693 72.031 170.93 74.704L212.714 90.1617C235.762 98.6849 235.762 131.315 212.714 139.838L170.93 155.296C163.693 157.969 157.969 163.693 155.296 170.93L139.838 212.714C131.315 235.762 98.6849 235.762 90.1617 212.714L74.704 170.93C72.031 163.693 66.3069 157.969 59.0697 155.296L17.2859 139.838C-5.76198 131.315 -5.76198 98.6849 17.2859 90.1617L59.0697 74.704C66.3069 72.031 72.031 66.3069 74.704 59.0697Z"/></svg><br>науку<br>доступною</h1>
         <div class="hero__intro">
           <p>Громадська організація, яка з 2018 року популяризує науку і доказову медицину та робить українських вчених і лікарів видимими.</p>
           <div class="hero__ctas">
@@ -114,37 +142,75 @@
   </div>
 </section>
 
-<!-- ============ 3. НАПРЯМКИ ============ -->
-<section class="dirs" id="directions" data-theme="light">
+<!-- ============ 2а. ВПЛИВ І ДОСЛІДЖЕННЯ ============ -->
+<section class="impact" id="impact" aria-labelledby="impact-h" data-theme="light">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="h2 reveal" data-ln>Одна мета<br>Чотири <br class="br-m">напрямки</h2>
+      <div class="impact__title">
+        <h2 class="h2 reveal" id="impact-h" data-ln>Від ідеї<br>до впливу</h2>
+        <p class="impact__note reveal">Дані з 2022 року.</p>
+      </div>
     </div>
 
-    <!-- посилання веде до першої картки свого напрямку в проєктах (скрипт); без JS — до «Проєктів».
-         Ілюстрацію з шарів форм брендбуку (.dir__art) складає скрипт. «Подивитись проєкти» — UI-мікрокопі, потрібне погодження -->
-    <div class="dirs__grid reveal">
-      <a class="dir" href="#projects" data-dir="flow" style="--c:var(--blue);--i:0">
-        <span class="dir__art" aria-hidden="true"></span>
-        <span class="dir__name" data-ln>Популяризація науки</span>
-        <span class="dir__cta" data-ln><span class="btn btn--line dir__more">Подивитись проєкти</span></span>
-      </a>
-      <a class="dir" href="#projects" data-dir="intersection" style="--c:var(--lime);--i:1">
-        <span class="dir__art" aria-hidden="true"></span>
-        <span class="dir__name" data-ln>Рівність у&nbsp;STEM</span>
-        <span class="dir__cta" data-ln><span class="btn btn--line dir__more">Подивитись проєкти</span></span>
-      </a>
-      <a class="dir" href="#projects" data-dir="grid" style="--c:var(--pink);--i:2">
-        <span class="dir__art" aria-hidden="true"></span>
-        <span class="dir__name" data-ln>Наука, бізнес, держава</span>
-        <span class="dir__cta" data-ln><span class="btn btn--line dir__more">Подивитись проєкти</span></span>
-      </a>
-      <a class="dir" href="#projects" data-dir="density" style="--c:var(--purple);--i:3">
-        <span class="dir__art" aria-hidden="true"></span>
-        <span class="dir__name" data-ln>Доказова профілактика</span>
-        <span class="dir__cta" data-ln><span class="btn btn--line dir__more">Подивитись проєкти</span></span>
-      </a>
-    </div>
+    <ul class="impact__grid reveal">
+      <li class="stat" style="--c:var(--blue)">
+        <svg class="stat__ico" aria-hidden="true"><use href="#i-star"/></svg>
+        <span class="stat__n">684</span>
+        <span class="stat__t">науково-популярні події для дітей Science Kids</span>
+      </li>
+      <li class="stat" style="--c:var(--lime)">
+        <svg class="stat__ico" aria-hidden="true"><use href="#i-flower"/></svg>
+        <span class="stat__n">3&nbsp;000</span>
+        <span class="stat__t">дітей долучилися до лекцій Science Kids</span>
+      </li>
+      <li class="stat" style="--c:var(--pink)">
+        <svg class="stat__ico" aria-hidden="true"><use href="#i-heart"/></svg>
+        <span class="stat__n">2&nbsp;820</span>
+        <span class="stat__t">підлітків познайомилися з професіями в науці Science Teens</span>
+      </li>
+      <li class="stat" style="--c:var(--purple)">
+        <svg class="stat__ico" aria-hidden="true"><use href="#i-drop"/></svg>
+        <span class="stat__n">5</span>
+        <span class="stat__t">міст з офлайн-осередками: Харків, Одеса, Миколаїв, Херсон, Запоріжжя</span>
+      </li>
+    </ul>
+    <div class="tfoot reveal"><a href="#" class="btn btn--xl btn--ink tfoot__all">Більше про наш вплив</a></div>
+  </div>
+</section>
+
+<!-- ============ 3. НАПРЯМКИ (з мокапу) ============ -->
+<section class="dirs" id="directions" aria-labelledby="dir-h" data-theme="light">
+  <div class="wrap dirs2">
+<div class="sec-head">
+<h2 class="h2 reveal" id="dir-h" data-ln>Одна місія<br>Чотири напрями</h2>
+<div aria-hidden="true" style="display: flex; gap: 10px"><img src="assets/dirs/63c4b88337de5c6ff89562a80871cbb1.svg" alt="" style="width: 72px"><img src="assets/dirs/f2e12c310c27d85c86a91971eed54048.svg" alt="" style="width: 72px"><img src="assets/dirs/14ee84099f3e4b05a928b5d93d0e51a2.svg" alt="" style="width: 72px"><img src="assets/dirs/81a2f350fd779e2a50a6275e5d78599b.svg" alt="" style="width: 72px"></div>
+</div>
+<div class="dir-grid" style="display: grid; gap: 16px">
+<div class="card-dir" style="text-decoration: none; background: #054FF0; color: #FFFFFF; border-radius: 40px; padding: 40px; display: flex; flex-direction: column; gap: 20px; min-height: 400px; box-sizing: border-box; position: relative; overflow: hidden">
+<img src="assets/dirs/520d823ada5e7e9c65c4fd93a9470e3f.svg" alt="" aria-hidden="true" style="position: absolute; right: -36px; top: -36px; width: 220px">
+<h3 style="margin: auto 0 0; font-weight: 500; text-transform: uppercase; font-size: 36px; line-height: 0.95; letter-spacing: -0.02em; max-width: 420px">Наука та освіта</h3>
+<p style="margin: 0; font-size: 16px; max-width: 460px">Популяризуємо науку серед дітей і дорослих, створюємо освітні можливості та формуємо науковий спосіб мислення.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 500"><a href="https://inscience.io/ua/conference/" target="_blank" rel="noopener" class="tag-l" style="border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; padding: 8px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; position: relative">INSCIENCE Conference<span aria-hidden="true">↗</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">(окремий сайт)</span></a><a href="https://inscience.io/en/sciencekids/" target="_blank" rel="noopener" class="tag-l" style="border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; padding: 8px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; position: relative">Science Kids<span aria-hidden="true">↗</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">(окремий сайт)</span></a><a href="#projects" class="tag-l" style="border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; padding: 8px 12px; border-radius: 999px">Science Teens</a><a href="#projects" class="tag-l" style="border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; padding: 8px 12px; border-radius: 999px">STEAM-освіта для дітей: онлайн-курс для освітян</a></div>
+</div>
+<div class="card-dir" style="text-decoration: none; background: #8303DC; color: #FFFFFF; border-radius: 40px; padding: 40px; display: flex; flex-direction: column; gap: 20px; min-height: 400px; box-sizing: border-box; position: relative; overflow: hidden">
+<img src="assets/dirs/e73907bf5d168a3035559eb64b1ae40c.svg" alt="" aria-hidden="true" style="position: absolute; right: -36px; top: -36px; width: 230px">
+<h3 style="margin: auto 0 0; font-weight: 500; text-transform: uppercase; font-size: 36px; line-height: 0.95; letter-spacing: -0.02em; max-width: 420px">Гендерна рівність у STEM</h3>
+<p style="margin: 0; font-size: 16px; max-width: 460px">Сприяємо гендерній рівності у STEM, підвищуємо видимість науковиць та створюємо можливості для професійного розвитку.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 500"><a href="#projects" class="tag-l" style="border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; padding: 8px 12px; border-radius: 999px">Науковиці</a><a href="#projects" class="tag-l" style="border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; padding: 8px 12px; border-radius: 999px">Women Led Science</a><a href="#projects" class="tag-l" style="border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; padding: 8px 12px; border-radius: 999px">БУДЬ</a><a href="#projects" class="tag-l" style="border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; padding: 8px 12px; border-radius: 999px">БУДЬ STEM</a></div>
+</div>
+<div class="card-dir" style="text-decoration: none; background: #BDC71E; color: #000000; border-radius: 40px; padding: 40px; display: flex; flex-direction: column; gap: 20px; min-height: 400px; box-sizing: border-box; position: relative; overflow: hidden">
+<img src="assets/dirs/d6cd2f1ba5deb15d205b18a7ea9452de.svg" alt="" aria-hidden="true" style="position: absolute; right: -30px; top: -36px; width: 220px">
+<h3 style="margin: auto 0 0; font-weight: 500; text-transform: uppercase; font-size: 36px; line-height: 0.95; letter-spacing: -0.02em; max-width: 420px">Наука та бізнес</h3>
+<p style="margin: 0; font-size: 16px; max-width: 460px">Поєднуємо наукову та бізнес-спільноти, сприяємо розвитку співпраці й створенню інновацій.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 500"><a href="#projects" class="tag-d" style="border: 1px solid #000000; color: #000000; text-decoration: none; padding: 8px 12px; border-radius: 999px">INSCIENCE Agency</a><a href="https://inscience.business/" target="_blank" rel="noopener" class="tag-d" style="border: 1px solid #000000; color: #000000; text-decoration: none; padding: 8px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; position: relative">INSCIENCE Business<span aria-hidden="true">↗</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">(окремий сайт)</span></a></div>
+</div>
+<div class="card-dir" style="text-decoration: none; background: #FC80ED; color: #000000; border-radius: 40px; padding: 40px; display: flex; flex-direction: column; gap: 20px; min-height: 400px; box-sizing: border-box; position: relative; overflow: hidden">
+<img src="assets/dirs/c94b3e1285010388335faf329470204a.svg" alt="" aria-hidden="true" style="position: absolute; right: -10px; top: -40px; width: 190px">
+<h3 style="margin: auto 0 0; font-weight: 500; text-transform: uppercase; font-size: 36px; line-height: 0.95; letter-spacing: -0.02em; max-width: 420px">Доказова профілактика</h3>
+<p style="margin: 0; font-size: 16px; max-width: 460px">Покращуємо якість життя через поширення доказової інформації про здоров’я та співпрацю з медичною спільнотою.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 500"><a href="https://berezhy-sebe.com/" target="_blank" rel="noopener" class="tag-d" style="border: 1px solid #000000; color: #000000; text-decoration: none; padding: 8px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; position: relative">Медіа «Бережи себе»<span aria-hidden="true">↗</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">(окремий сайт)</span></a><a href="#projects" class="tag-d" style="border: 1px solid #000000; color: #000000; text-decoration: none; padding: 8px 12px; border-radius: 999px">Осередки здоров’я</a></div>
+</div>
+</div>
   </div>
 </section>
 
@@ -160,31 +226,31 @@
     <!-- Фільтр за напрямком (назви — з «Напрямків», іконка — форма напрямку на плашці); «Усі» — UI-мікрокопі, потрібне погодження. Без JS сховано -->
     <div class="ptabs reveal" role="group" aria-label="Напрямки">
       <button class="btn ptab" type="button" aria-pressed="true" aria-controls="projects-track" data-dir="">Усі</button>
-      <button class="btn ptab" type="button" aria-pressed="false" aria-controls="projects-track" data-dir="flow" title="Популяризація науки для дітей і дорослих" style="--t:var(--pink);--ti:var(--blue)"><span class="ptab__ico"><svg aria-hidden="true"><use href="#i-eye"/></svg></span>Популяризація науки</button>
-      <button class="btn ptab" type="button" aria-pressed="false" aria-controls="projects-track" data-dir="intersection" title="Гендерна рівність у STEM" style="--t:var(--green);--ti:var(--lime)"><span class="ptab__ico"><svg aria-hidden="true"><use href="#i-flower"/></svg></span>Рівність у&nbsp;STEM</button>
-      <button class="btn ptab" type="button" aria-pressed="false" aria-controls="projects-track" data-dir="grid" title="Співпраця науки, бізнесу та держави" style="--t:var(--maroon);--ti:var(--pink)"><span class="ptab__ico"><svg aria-hidden="true"><use href="#i-arrows"/></svg></span>Наука, бізнес, держава</button>
-      <button class="btn ptab" type="button" aria-pressed="false" aria-controls="projects-track" data-dir="density" title="Здоровʼя через доказову профілактику" style="--t:var(--coral);--ti:var(--purple)"><span class="ptab__ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>Доказова профілактика</button>
+      <button class="btn ptab" type="button" aria-pressed="false" aria-controls="projects-track" data-dir="flow" title="Популяризація науки для дітей і дорослих" style="--t:var(--pink);--ti:var(--blue)"><span class="ptab__ico"><img src="assets/dirs/520d823ada5e7e9c65c4fd93a9470e3f.svg" alt=""></span>Популяризація науки</button>
+      <button class="btn ptab" type="button" aria-pressed="false" aria-controls="projects-track" data-dir="intersection" title="Гендерна рівність у STEM" style="--t:var(--green);--ti:var(--lime)"><span class="ptab__ico"><img src="assets/dirs/e73907bf5d168a3035559eb64b1ae40c.svg" alt=""></span>Рівність у&nbsp;STEM</button>
+      <button class="btn ptab" type="button" aria-pressed="false" aria-controls="projects-track" data-dir="grid" title="Співпраця науки, бізнесу та держави" style="--t:var(--maroon);--ti:var(--pink)"><span class="ptab__ico"><img src="assets/dirs/d6cd2f1ba5deb15d205b18a7ea9452de.svg" alt=""></span>Наука, бізнес, держава</button>
+      <button class="btn ptab" type="button" aria-pressed="false" aria-controls="projects-track" data-dir="density" title="Здоровʼя через доказову профілактику" style="--t:var(--coral);--ti:var(--purple)"><span class="ptab__ico"><img src="assets/dirs/c94b3e1285010388335faf329470204a.svg" alt=""></span>Доказова профілактика</button>
     </div>
     <div class="track pgrid" id="projects-track" role="region" aria-label="Проєкти" tabindex="0">
-      <article class="reveal pcard pcard--lead pcard--flag pcard--dark" data-dirs="flow grid" style="--c:var(--blue);--on:#fff">
+      <article class="reveal pcard pcard--lead pcard--flag pcard--dark" data-dirs="flow grid" style="--c:var(--blue);--on:#fff;--hv:var(--purple);--hvt:#fff">
         <div class="pcard__text">
           <h3 class="pcard__title"><a class="pcard__link" href="#">INSCIENCE Conference</a></h3>
           <p class="pcard__desc">Найбільша науково-популярна та deep tech конференція в Україні. Пʼята конференція відбулася 13–14 червня 2026 року в Києві.</p>
           <dl class="pcard__stats">
             <div style="--t:var(--lime)"><dt>1 500+</dt><dd>учасників</dd></div>
             <div style="--t:var(--pink)"><dt>50+</dt><dd>спікерів</dd></div>
-            <div style="--t:var(--paper)"><dt>15+</dt><dd>країн</dd></div>
+            <div style="--t:#fff"><dt>15+</dt><dd>країн</dd></div>
             <div style="--t:var(--coral)"><dt>60+</dt><dd>стартапів і розробок</dd></div>
           </dl>
         </div>
         <div class="pcard__media">
           <div class="pcard__frame">
             <img class="pcard__photo mask-clover" src="assets/photos/audience.jpg" alt="Зала конференції INSCIENCE під час виступу">
-            <svg class="pop pcard__shape pcard__shape--r" aria-hidden="true" style="--c:var(--paper);--s:29%;--at:66%"><use href="#i-eye"/></svg>
+            <svg class="pop pcard__shape pcard__shape--r" aria-hidden="true" style="--hs:var(--lime);--c:var(--blue);--s:29%;--at:66%"><use href="#i-eye"/></svg>
           </div>
         </div>
       </article>
-      <article class="reveal pcard pcard--dark" data-dirs="density" style="--c:var(--green);--on:#fff">
+      <article class="reveal pcard pcard--dark" data-dirs="density" style="--c:var(--green);--on:#fff;--hv:var(--blue);--hvt:#fff">
         <div class="pcard__text">
           <h3 class="pcard__title"><a class="pcard__link" href="#">Медіа «Бережи себе»</a></h3>
           <p class="pcard__desc">Платформа доказової інформації про здоровʼя: гайди разом із МОЗ і два подкасти.</p>
@@ -192,11 +258,11 @@
         <div class="pcard__media">
           <div class="pcard__frame">
             <span class="pcard__fig pcard__fig--disc" aria-hidden="true" style="--c:var(--pink)"><svg><use href="#i-drop"/></svg></span>
-            <svg class="pop pcard__shape pcard__shape--r" aria-hidden="true" style="--c:var(--purple);--at:30%"><use href="#i-heart"/></svg>
+            <svg class="pop pcard__shape pcard__shape--r" aria-hidden="true" style="--hs:var(--pink);--c:var(--purple);--at:30%"><use href="#i-heart"/></svg>
           </div>
         </div>
       </article>
-      <article class="reveal pcard" data-dirs="intersection" style="--c:var(--coral);--on:var(--ink)">
+      <article class="reveal pcard" data-dirs="intersection" style="--c:var(--coral);--on:var(--ink);--hv:var(--purple);--hvt:#fff">
         <div class="pcard__text">
           <h3 class="pcard__title"><a class="pcard__link" href="#">Women Led Science</a></h3>
           <p class="pcard__desc">До $10 000 на дослідження для команд під керівництвом жінок.</p>
@@ -208,14 +274,14 @@
           </div>
         </div>
       </article>
-      <article class="reveal pcard pcard--lead" data-dirs="flow" style="--c:var(--lime);--on:var(--ink)">
+      <article class="reveal pcard pcard--lead" data-dirs="flow" style="--c:var(--lime);--on:var(--ink);--hv:var(--lime);--hvt:var(--ink)">
         <div class="pcard__text">
           <h3 class="pcard__title"><a class="pcard__link" href="#">Science Kids</a></h3>
           <p class="pcard__desc">STEAM-події для дітей у Харкові, Миколаєві, Запоріжжі, Херсоні та Одесі, а також для дітей ветеранів у Києві.</p>
           <dl class="pcard__stats">
             <div style="--t:var(--blue);--t-on:#fff"><dt>684</dt><dd>проведені події</dd></div>
             <div style="--t:var(--pink)"><dt>5</dt><dd>діючих офлайн-осередків</dd></div>
-            <div style="--t:var(--paper)"><dt>11</dt><dd>проведених онлайн-сезонів</dd></div>
+            <div style="--t:#fff"><dt>11</dt><dd>проведених онлайн-сезонів</dd></div>
             <div style="--t:var(--purple);--t-on:#fff"><dt>3 000</dt><dd>залучених дітей</dd></div>
           </dl>
         </div>
@@ -226,7 +292,7 @@
           </div>
         </div>
       </article>
-      <article class="reveal pcard pcard--dark" data-dirs="density" style="--c:var(--maroon);--on:#fff">
+      <article class="reveal pcard pcard--dark" data-dirs="density" style="--c:var(--maroon);--on:#fff;--hv:var(--pink);--hvt:var(--ink)">
         <div class="pcard__text">
           <h3 class="pcard__title"><a class="pcard__link" href="#">Осередки здоровʼя</a></h3>
           <p class="pcard__desc">Безоплатні зустрічі з лікарями про профілактику серцево-судинних захворювань.</p>
@@ -241,7 +307,7 @@
           </div>
         </div>
       </article>
-      <article class="reveal pcard pcard--dark" data-dirs="grid" style="--c:var(--purple);--on:#fff">
+      <article class="reveal pcard pcard--dark" data-dirs="grid" style="--c:var(--purple);--on:#fff;--hv:var(--lime);--hvt:var(--ink)">
         <div class="pcard__text">
           <h3 class="pcard__title"><a class="pcard__link" href="#">INSCIENCE Business</a></h3>
           <p class="pcard__desc">Допомагає науковцям і бізнесу разом створювати наукоємні технології.</p>
@@ -249,11 +315,11 @@
         <div class="pcard__media">
           <div class="pcard__frame">
             <img class="pcard__photo mask-drop" src="assets/photos/speaker.jpg" alt="Спікерка на сцені MacPaw Space">
-            <svg class="pop pcard__shape pcard__shape--r" aria-hidden="true" style="--c:var(--pink);--at:70%"><use href="#i-arrows"/></svg>
+            <svg class="pop pcard__shape pcard__shape--r" aria-hidden="true" style="--hs:var(--purple);--c:var(--pink);--at:70%"><use href="#i-arrows"/></svg>
           </div>
         </div>
       </article>
-      <article class="reveal pcard" data-dirs="flow" style="--c:var(--hotpink);--on:var(--ink)">
+      <article class="reveal pcard" data-dirs="flow" style="--c:var(--hotpink);--on:var(--ink);--hv:var(--pink);--hvt:var(--ink)">
         <div class="pcard__text">
           <h3 class="pcard__title"><a class="pcard__link" href="#">STEM-освіта для дітей</a></h3>
           <p class="pcard__desc">Безплатний курс із 12 вебінарів для освітян; з 2025 року — навчання вчителів у 10 громадах.</p>
@@ -265,7 +331,7 @@
           </div>
         </div>
       </article>
-      <article class="reveal pcard pcard--lead" data-dirs="flow" style="--c:var(--pink);--on:var(--ink)">
+      <article class="reveal pcard pcard--lead" data-dirs="flow" style="--c:var(--pink);--on:var(--ink);--hv:var(--green);--hvt:#fff">
         <div class="pcard__text">
           <h3 class="pcard__title"><a class="pcard__link" href="#">Science Teens</a></h3>
           <p class="pcard__desc">Профорієнтаційні зустрічі підлітків із науковцями та науковицями, за підтримки МОН.</p>
@@ -277,7 +343,7 @@
         <div class="pcard__media">
           <div class="pcard__frame">
             <img class="pcard__photo mask-circle" src="assets/photos/team.jpg" alt="Учасники Science Teens біля конференції">
-            <svg class="pop pcard__shape pcard__shape--b" aria-hidden="true" style="--c:var(--blue);--s:29%;--at:30%;--o:40%"><use href="#i-eye"/></svg>
+            <svg class="pop pcard__shape pcard__shape--b" aria-hidden="true" style="--hs:var(--pink);--c:var(--blue);--s:29%;--at:30%;--o:40%"><use href="#i-eye"/></svg>
           </div>
         </div>
       </article>
@@ -294,77 +360,74 @@
   </div>
 </section>
 
-<!-- ============ 6. НОВИНИ ============ -->
-<section class="news" id="news" data-theme="light">
+<!-- ============ 5а. ДОСЛІДЖЕННЯ ============ -->
+<section class="rsch" id="research" aria-labelledby="research-h" data-theme="light">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 class="h2 reveal" data-ln>Що нового</h2>
+    <div class="rsch__grid reveal">
+    <div class="rsch__col">
+      <div class="sec-head">
+        <h2 class="h2 reveal" id="research-h" data-ln>Дослідження,<br>на які можна спертися</h2>
+      </div>
+    <ul class="research__list">
+        <li><a class="rrow" href="#" style="--c:var(--lime)">
+          <svg class="rrow__ico" aria-hidden="true"><use href="#i-clover"/></svg>
+          <span class="rrow__t">Кар’єра науковиць у STEM<small>2025</small></span>
+          <span class="btn btn--sm btn--ink rrow__tag">PDF</span>
+        </a></li>
+        <li><a class="rrow" href="#" style="--c:var(--blue)">
+          <svg class="rrow__ico" aria-hidden="true"><use href="#i-arrows"/></svg>
+          <span class="rrow__t">Співпраця науки та бізнесу<small>2024</small></span>
+          <span class="btn btn--sm btn--ink rrow__tag">PDF</span>
+        </a></li>
+    </ul>
     </div>
-
-    <div class="track reveal" id="news-track" role="region" aria-label="Новини" tabindex="0">
-      <article class="newscard" style="--i:0">
-        <div class="newscard__media pop"><img class="newscard__photo" src="assets/photos/news/n1.jpg" alt="" loading="lazy" draggable="false"></div>
-        <div class="newscard__body pop">
-          <time class="newscard__date" datetime="2026-10-14">14.10.2026</time>
-          <h3 class="newscard__title"><a class="newscard__link" href="#">Олена Скирта та Анна Орєхова перейшли у наглядову раду INSCIENCE</a></h3>
-          <p>Засновниці організації продовжать працювати з командою в новій ролі — стратегічно, з фокусом на розвиток і партнерства.</p>
-        </div>
-      </article>
-      <!-- Мок-контент: замінити реальною новиною -->
-      <article class="newscard" style="--i:1">
-        <div class="newscard__media pop"><img class="newscard__photo" src="assets/photos/news/n2.jpg" alt="" loading="lazy" draggable="false"></div>
-        <div class="newscard__body pop">
-          <time class="newscard__date" datetime="2026-10-02">02.10.2026</time>
-          <h3 class="newscard__title"><a class="newscard__link" href="#">Відкрили реєстрацію на INSCIENCE Conference 2026</a></h3>
-          <p>Два дні лекцій, дискусій і нетворкінгу з дослідниками з України та світу. Кількість місць обмежена.</p>
-        </div>
-      </article>
-      <!-- Мок-контент: замінити реальною новиною -->
-      <article class="newscard" style="--i:2">
-        <div class="newscard__media pop"><img class="newscard__photo" src="assets/photos/news/n3.jpg" alt="" loading="lazy" draggable="false"></div>
-        <div class="newscard__body pop">
-          <time class="newscard__date" datetime="2026-09-24">24.09.2026</time>
-          <h3 class="newscard__title"><a class="newscard__link" href="#">Women Led Science: оголошуємо 12 учасниць нового сезону</a></h3>
-          <p>Дослідниці з восьми міст пройдуть менторську програму й підготують власні науково-популярні проєкти.</p>
-        </div>
-      </article>
-      <!-- Мок-контент: замінити реальною новиною -->
-      <article class="newscard" style="--i:3">
-        <div class="newscard__media pop"><img class="newscard__photo" src="assets/photos/news/n4.jpg" alt="" loading="lazy" draggable="false"></div>
-        <div class="newscard__body pop">
-          <time class="newscard__date" datetime="2026-09-11">11.09.2026</time>
-          <h3 class="newscard__title"><a class="newscard__link" href="#">Science Kids повертається до шкіл</a></h3>
-          <p>Цієї осені експериментальні уроки з фізики та біології пройдуть у 40 школах по всій країні.</p>
-        </div>
-      </article>
-      <!-- Мок-контент: замінити реальною новиною -->
-      <article class="newscard" style="--i:4">
-        <div class="newscard__media pop"><img class="newscard__photo" src="assets/photos/news/n5.jpg" alt="" loading="lazy" draggable="false"></div>
-        <div class="newscard__body pop">
-          <time class="newscard__date" datetime="2026-08-28">28.08.2026</time>
-          <h3 class="newscard__title"><a class="newscard__link" href="#">«Бережи себе» запускає подкаст про здоровʼя без міфів</a></h3>
-          <p>Щотижня — розмова з лікарем або дослідницею про те, що справді працює, а що ні.</p>
-        </div>
-      </article>
-      <!-- Мок-контент: замінити реальною новиною -->
-      <article class="newscard" style="--i:5">
-        <div class="newscard__media pop"><img class="newscard__photo" src="assets/photos/news/n6.jpg" alt="" loading="lazy" draggable="false"></div>
-        <div class="newscard__body pop">
-          <time class="newscard__date" datetime="2026-08-15">15.08.2026</time>
-          <h3 class="newscard__title"><a class="newscard__link" href="#">Нові осередки здоровʼя відкрилися в Харкові та Дніпрі</a></h3>
-          <p>Безкоштовні консультації, скринінги й лекції від медиків — для всіх охочих.</p>
-        </div>
-      </article>
-    </div>
-    <div class="tfoot">
-      <a href="#" class="btn btn--xl btn--ink tfoot__all">Усі новини</a>
-      <div class="tfoot__nav">
-        <!-- aria-label кнопок — UI-мікрокопі, потрібне погодження -->
-        <button class="abtn" type="button" data-step="-1" aria-controls="news-track" aria-label="Попередні новини"><span aria-hidden="true">←</span></button>
-        <span class="tfoot__count" aria-hidden="true"><b>01</b> / <span>06</span></span>
-        <button class="abtn" type="button" data-step="1" aria-controls="news-track" aria-label="Наступні новини"><span aria-hidden="true">→</span></button>
+    <div class="rsch__card rsch__card--green" data-theme="blue">
+      <svg class="rsch__deco" aria-hidden="true"><use href="#i-burst"/></svg>
+      <h3 class="h3" data-ln>Досвід,<br>заснований<br>на науці</h3>
+      <p>Проводимо цікаві й пізнавальні події для команд, створюємо освітній контент, розробляємо брендинг та мерч, організуємо наукові дослідження для бізнесу із залученням вчених з України та світу.</p>
+      <div class="rsch__cta">
+        <a class="btn btn--lime" href="#">Замовити проєкт</a>
+        <a class="btn btn--ghost-light" href="#">Стати партнером</a>
       </div>
     </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. НОВИНИ ============ -->
+<section class="news" id="news" aria-labelledby="news-h" data-theme="field" style="--field:#fff;--on:var(--ink);--off:#fff">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 reveal" id="news-h" data-ln>Що нового</h2>
+    </div>
+
+    <div class="ngrid reveal">
+      <a class="ncard ncard--feat" href="#">
+        <div class="ncard__media">
+          <img class="ncard__bg" src="assets/news2/fc60977883ab1a3d12f36acd201bae7a.svg" alt="" aria-hidden="true">
+          <img class="ncard__photo" src="assets/news2/9c580911f78321cea1a5e4239e223282.jpg" alt="Олена Скирта та Анна Орєхова">
+        </div>
+        <div class="ncard__body">
+          <div class="ncard__meta"><span class="ntag" style="--t:var(--lime)">Новини організації</span><time datetime="2026-10-02">2 жовтня 2026</time></div>
+          <h3 class="ncard__title">Олена Скирта та Анна Орєхова перейшли у наглядову раду INSCIENCE</h3>
+          <p>У 2018 році Анна Орєхова й Олена Скирта заснували INSCIENCE, щоб популяризувати науку та доказову медицину. За ці роки команда виросла до 30 людей і залучила понад 100 вчених — тепер співзасновниці підтримуватимуть організацію як членкині наглядової ради.</p>
+        </div>
+      </a>
+      <div class="ngrid__side">
+        <a class="ncard ncard--sm" href="#" style="--c:var(--pink)">
+          <img class="ncard__deco" src="assets/news2/f16f807e0736d48603c48634734dcec5.svg" alt="" aria-hidden="true" style="right:-30px;bottom:-20px;width:150px">
+          <div class="ncard__meta"><span class="ntag" style="--t:var(--pink)">Анонс</span><time datetime="2026-11-07">7 листопада 2026</time></div>
+          <h3 class="ncard__title">Для освітян України запускають безплатний курс зі STEAM-освіти та психоемоційної підтримки дітей</h3>
+        </a>
+        <a class="ncard ncard--sm" href="#" style="--c:var(--blue)">
+          <img class="ncard__deco" src="assets/news2/92d8a2220271cbdce39b53ff510f03a7.svg" alt="" aria-hidden="true" style="right:-10px;bottom:-30px;width:120px">
+          <div class="ncard__meta"><span class="ntag" style="--t:var(--blue);--t-on:#fff">Матеріали з вченими</span><time datetime="2026-09-24">24 вересня 2026</time></div>
+          <h3 class="ncard__title">Біологиня Анна Куземко — про сексизм і кар’єру жінок у науці</h3>
+        </a>
+      </div>
+    </div>
+
+    <div class="tfoot reveal"><a href="#" class="btn btn--xl btn--ink tfoot__all">Усі новини</a></div>
   </div>
 </section>
 
@@ -433,7 +496,7 @@
 <section class="partners" id="partners" data-theme="light">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="h3 reveal" data-ln>Разом з нами</h2>
+      <h2 class="h3 reveal" data-ln>Фінансові партнери</h2>
     </div>
   </div>
   <div class="marquee reveal" role="region" aria-label="Партнери" tabindex="0">
@@ -532,6 +595,6 @@
 <div class="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/vendor/matter.min.js"></script>
-<script src="main.js?v=39"></script>
+<script src="main.js?v=83"></script>
 </body>
 </html>

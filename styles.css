@@ -24,10 +24,11 @@
 
   --max: 1840px;          /* на 1920 контент ~1680 — ширше, а довжину рядка тримають em-обмеження текстових блоків */
   --pad: clamp(64px, 4.2vw, 88px);
-  --hdr: 76px;
+  --hdr: 100px;
   --ease: cubic-bezier(.2, .7, .1, 1);
   --ease-out: cubic-bezier(.22, 1, .36, 1);   /* крива футера: поява форм і рядків тексту */
   --bp-menu: 1180px;      /* до цієї ширини — бургер і мобільне меню (у @media — те саме число; JS читає токен) */
+  --head-gap: clamp(24px, 2.4vw, 40px);   /* відстань від заголовка блоку до карток під ним — однакова на всьому сайті */
   --dgap: 2vw;            /* проміжок колонок «Напрямків» */
 }
 
@@ -212,8 +213,8 @@ main:focus { outline: none; }
   -webkit-mask-image: url(assets/logo/star.svg); mask-image: url(assets/logo/star.svg);
   transition: transform .7s var(--ease); }
 /* на самому верху hero в шапці лише зірка; щойно почали гортати — літери виростають із неї */
-.hdr.is-mark .logo-wm { clip-path: circle(0 at 37% 50%); opacity: 0; transition-delay: 0s; }
-.hdr.is-mark .logo-star { transform: translateX(-314%) scale(2.8); }
+.hdr.is-mark .logo-wm { clip-path: none; opacity: 1; }   /* лого в шапці завжди повне */
+.hdr.is-mark .logo-star { transform: none; }
 
 /* ==========================================================
    HEADER
@@ -284,11 +285,11 @@ main:focus { outline: none; }
 
 /* Бургер і мобільне меню (≤ --bp-menu, 1180px) */
 .hdr__burger {
-  display: none; position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px currentColor; transition: transform .2s var(--ease);
+  display: none; position: relative; flex: none; width: 44px; height: 44px;   /* без кружечка: просто бургер, зона натискання 44px */
+  transition: transform .2s var(--ease);
 }
 .hdr__burger span {
-  position: absolute; left: 13px; right: 13px; height: 2px; background: currentColor;
+  position: absolute; left: 10px; right: 10px; height: 2px; background: currentColor;
   transition: transform .3s var(--ease);
 }
 .hdr__burger span:first-child { top: 17px; }
@@ -377,6 +378,7 @@ main:focus { outline: none; }
 .hero__content:focus-within { opacity: 1 !important; }
 
 .hero__bottom {
+  margin-top: 0;   /* лого прибрано — блок іде від верху hero, під шапкою (відступ — padding-top у .hero__content) */
   display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end;
 }
 .hero__intro { justify-self: end; }
@@ -385,6 +387,7 @@ main:focus { outline: none; }
   font-size: var(--claim-fs, clamp(40px, 4.9vw, 74px)); line-height: .9;
 }
 /* верх великих літер і базова лінія — межі блоку: висота гасла = висоті «текст + кнопки» (розмір рахує main.js) */
+.hero__star { display: inline-block; width: .62em; height: .62em; margin-left: .08em; vertical-align: .12em; color: var(--pink); }
 .hero__claim, .hero__intro p { text-box: trim-both cap alphabetic; }
 .hero__intro p { max-width: 26em; }
 /* дві кнопки однакового розміру, завжди в один ряд */
@@ -398,6 +401,18 @@ main:focus { outline: none; }
 .hero__dome .hero__bottom { visibility: hidden; }
 .hero__dome .hero__ico { color: var(--blue); --hole: var(--lime); }
 .hero__bottom { will-change: opacity, transform; }
+.hero__dome .hero__scroll { visibility: hidden; }
+
+/* Підказка скролу: показує, що за hero є ще сцена; гасне разом із нижнім текстом (main.js) */
+.hero__scroll {
+  position: absolute; left: 50%; bottom: clamp(20px, 3.4vh, 36px); translate: -50% 0;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font: 600 13px/1 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: #fff; opacity: .8;
+  text-decoration: none; transition: opacity .25s var(--ease);
+}
+.hero__scroll:hover, .hero__scroll:focus-visible { opacity: 1; }
+.hero__scroll svg { width: 20px; height: 20px; animation: hero-nudge 1.8s ease-in-out infinite; }
+@keyframes hero-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
 /* ==========================================================
    2. ПРО НАС — лаймове поле, текст по центру, дві великі форми
@@ -418,7 +433,7 @@ main:focus { outline: none; }
 /* ==========================================================
    section head
    ========================================================== */
-.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; margin-bottom: 72px; flex-wrap: wrap; }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; margin-bottom: var(--head-gap); flex-wrap: wrap; }
 
 /* ==========================================================
    Поява — одна мова на весь сайт (.reveal отримує .in, коли в кадрі)
@@ -765,7 +780,6 @@ html:not(.js) .ptabs { display: none; }
   .media .tfoot { display: none; }
   /* дві лави плиток мають вміститися в екран разом із заголовком */
   .media { padding: max(96px, 10vh) 0 8vh; }
-  .media .sec-head { margin-bottom: clamp(28px, 4.5vh, 56px); }
   .track--media .mcard { min-height: 0; gap: 14px; padding: 22px 26px 20px; }
   .track--media .mcard__logo { height: 48px; }
   .track--media .mcard__logo img { height: calc(var(--h, 36px) * .82); }
@@ -809,7 +823,6 @@ html:not(.js) .ptabs { display: none; }
    8. ПАРТНЕРИ — тікер логотипів
    ========================================================== */
 .partners { padding: 9vh 0 10vh; }
-.partners .sec-head { margin-bottom: 40px; }
 /* після партнерів — звичайний стик із «Підтримати»: блок нижчий за екран, і наїзд закривав лого, щойно вони зʼявлялись */
 /* лого великі (×1.7 від базової висоти --h), між ними — лише повітря: дрібних форм-роздільників немає */
 .marquee { overflow: hidden; border-block: 1px solid var(--line); --band: 230px; }   /* --band — висота смуги */
@@ -928,7 +941,7 @@ body:has(.ftr__shapes.is-dragging) { user-select: none; -webkit-user-select: non
   .ftr__shapes { aspect-ratio: 722 / 455; }
 }
 @media (max-width: 760px) {
-  :root { --pad: 20px; --hdr: 64px; }
+  :root { --pad: 20px; --hdr: 80px; }
   body { font-size: 17px; }
   .hdr__row { gap: 16px; }
   .hdr__lang { display: none; }
@@ -946,7 +959,6 @@ body:has(.ftr__shapes.is-dragging) { user-select: none; -webkit-user-select: non
   .about__text { font-size: 24px; }
   .about__deco--a { width: 200px; translate: 62% 0; }
   .about__deco--b { width: 200px; translate: -58% 38%; }
-  .sec-head { margin-bottom: 44px; }
   .dirs__grid { gap: 48px 18px; }
   .pgrid { --gap: 16px; }
   .tfoot { margin-top: 20px; gap: 16px 12px; }
@@ -999,6 +1011,7 @@ body:has(.ftr__shapes.is-dragging) { user-select: none; -webkit-user-select: non
   :root { --lap: 0px; }
   .hero { height: 100vh; height: 100svh; }
   .hero__lens, .hero__dome { display: none; }
+  .hero__scroll svg { animation: none; }
 
   .ln { clip-path: none; }   /* рядки одразу на місці, маска не потрібна */
   :is(.btn, .link, .req__btn, .abtn, .hdr__burger):active { transform: none; }
@@ -1010,3 +1023,268 @@ body:has(.ftr__shapes.is-dragging) { user-select: none; -webkit-user-select: non
   .marquee__list[aria-hidden] { display: none; }
   .marquee__list li { height: auto; padding-block: 18px; }
 }
+
+/* ==========================================================
+   Вплив і дослідження (після «Про INSCIENCE») — та сама сітка й картки, що в «Напрямків»
+   ========================================================== */
+.impact { padding: 14vh 0 10vh; }
+.impact__grid { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--dgap); }
+.stat {
+  display: flex; flex-direction: column; gap: 14px; min-height: clamp(280px, 24vw, 400px);
+  padding: clamp(20px, 1.6vw, 28px); border-radius: 28px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+.stat__ico { width: clamp(56px, 5vw, 84px); aspect-ratio: 1; color: var(--c); --hole: var(--paper); }
+.stat__n { margin-top: auto; font-family: var(--f-head); font-size: clamp(56px, 6vw, 96px); line-height: .9; letter-spacing: -.01em; }
+.stat__t { font-size: clamp(15px, 1.1vw, 18px); line-height: 1.35; text-wrap: balance; }
+.impact__note { margin-top: 20px; font-size: 14px; opacity: .65; }
+
+.research__list { list-style: none; display: grid; gap: var(--dgap); }
+.rrow {
+  display: flex; align-items: center; gap: 20px; padding: clamp(16px, 1.4vw, 24px); border-radius: 28px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); text-decoration: none;
+  position: relative; isolation: isolate; overflow: clip; transition: border-color .4s var(--ease);
+}
+.rrow::before {
+  content: ""; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%);
+  width: 340%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--c) 22%, var(--paper));
+  translate: -50% -50%; scale: 0; pointer-events: none; transition: scale .9s var(--ease);
+}
+.rrow:focus-visible { border-color: currentColor; }
+.rrow:focus-visible::before { scale: 1; }
+@media (hover: hover) { .rrow:hover { border-color: currentColor; } .rrow:hover::before { scale: 1; } }
+.rrow__ico { flex: none; width: 56px; aspect-ratio: 1; color: var(--c); --hole: var(--paper); }
+.rrow__t { flex: 1; display: grid; gap: 4px; font-weight: 500; font-size: clamp(18px, 1.6vw, 26px); line-height: 1.05; text-transform: uppercase; }
+.rrow__t small { font-size: 14px; font-weight: 400; opacity: .65; }
+.rrow__tag { pointer-events: none; }
+@media (max-width: 1100px) { .impact__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .impact__grid { grid-template-columns: 1fr; } .rrow__ico { width: 44px; } }
+
+/* Дослідження — після «Проєктів»: дві картки в сітці сайту */
+.rsch { padding: 4vh 0 14vh; }
+.rsch__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--dgap); }
+.rsch__card { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; gap: 28px; padding: clamp(28px, 3vw, 52px); border-radius: 28px; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+.rsch__card--green { background: var(--green); color: #fff; border-color: transparent; }
+.rsch__card--green .h3 { color: var(--lime); }
+.rsch__card--green p { max-width: 30em; font-size: clamp(16px, 1.2vw, 20px); line-height: 1.4; }
+.rsch__deco { position: absolute; z-index: -1; right: -14%; bottom: -22%; width: 38%; aspect-ratio: 1; color: var(--lime); --hole: var(--green); opacity: .9; pointer-events: none; }
+.rsch__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+@media (max-width: 1000px) { .rsch__grid { grid-template-columns: 1fr; } }
+
+/* Напрямки — блок з мокапу: плитки 2×2 кольору напрямку */
+.dirs2 { display: block; }
+.dirs2 .dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 860px) { .dirs2 .dir-grid { grid-template-columns: minmax(0, 1fr); } }
+.card-dir > img { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.tag-l, .tag-d { transition: background-color .2s ease, color .2s ease; }
+.tag-l:hover { background: #fff !important; color: #000 !important; }
+.tag-d:hover { background: #000 !important; color: #fff !important; }
+
+/* Іконки напрямків — ті самі форми, що в фільтрі «Проєктів» (око, квітка, стрілки, серце) */
+.card-dir { isolation: isolate; }
+.card-dir__ico { position: absolute; z-index: -1; right: -36px; top: -36px; width: 230px; aspect-ratio: 1; transition: transform .5s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.dirs2__tiles { display: flex; gap: 10px; }
+.dtile { display: grid; place-items: center; width: 72px; aspect-ratio: 1; border-radius: 26%; background: var(--t); color: var(--ti); --hole: var(--t); }
+.dtile svg { width: 56%; aspect-ratio: 1; }
+
+/* Фільтр «Проєктів»: іконки напрямків — ті самі, що в блоці «Напрямки» */
+.ptab__ico:has(img) { background: none; }
+.ptab__ico img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.impact__title { display: flex; flex-direction: column; }
+
+/* Картки проєктів — нейтральні: папір із тонким контуром (як картки «Від ідеї до впливу»), колір лишається в формах,
+   плашках цифр і графіці; hover — поле стає чорнилом, текст папером */
+.pcard {
+  --bg: color-mix(in srgb, var(--ink) calc(var(--h) * 100%), var(--paper));
+  --fg: color-mix(in srgb, var(--paper) calc(var(--h) * 100%), var(--ink));
+  box-shadow: inset 0 0 0 1px rgba(11, 11, 12, .28);
+}
+.pcard__stats > div[style*="#fff"] { box-shadow: inset 0 0 0 1px rgba(11, 11, 12, .16); }
+
+/* Hover карток проєктів — колір палітри (--hv) з контрастним текстом (--hvt); форми на hover міняють колір на --hs,
+   якщо їхній колір збігається з кольором hover; чорних форм немає: диск графіки — білий */
+.pcard {
+  --bg: color-mix(in srgb, var(--hv, var(--ink)) calc(var(--h) * 100%), var(--paper));
+  --fg: color-mix(in srgb, var(--hvt, var(--paper)) calc(var(--h) * 100%), var(--ink));
+}
+.pcard__shape { color: color-mix(in srgb, var(--hs, var(--c)) calc(var(--h) * 100%), var(--c)); }
+.pcard__fig--disc { background: #fff; --hole: #fff; }
+.pcard__fig--form { --hole: var(--bg); }
+.pcard__stats > div[style*="#fff"] { box-shadow: inset 0 0 0 1px rgba(11, 11, 12, .16); }
+
+/* Плитки напрямків: заголовок і текст стоять на однаковій висоті в усіх плитках (заголовок має резерв на два рядки),
+   пілси притиснуті до низу плитки */
+.dirs2 .card-dir > h3 { margin: 150px 0 0 !important; min-height: calc(2 * 0.95 * 36px); }
+.dirs2 .card-dir > div:last-child { margin-top: auto; }
+
+/* Дослідження — в ритмі сторінки: стандартний заголовок блоку, ліворуч дві картки-рядки в контурі (як «Від ідеї до впливу»),
+   праворуч зелена картка тієї ж висоти; відстані — --dgap, як у «Напрямків» */
+.rsch { padding: 10vh 0 14vh; }
+.rsch__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--dgap); align-items: stretch; }
+.rsch .research__list { height: 100%; grid-auto-rows: 1fr; }
+.rsch .rrow { height: 100%; padding: clamp(20px, 2vw, 32px); }
+.rsch .rrow__ico { width: clamp(56px, 5vw, 84px); }
+.rsch .rrow__t { font-size: clamp(20px, 1.9vw, 30px); }
+.rsch__card--green { justify-content: flex-start; }
+.rsch__deco { right: -9%; top: -18%; bottom: auto; width: 38%; }
+@media (max-width: 1000px) { .rsch__grid { grid-template-columns: 1fr; } .rsch .rrow { min-height: 140px; } }
+
+/* Що нового — з мокапу: велика новина + дві малі, у контурних картках сайту (замість слайдера) */
+.ngrid { display: grid; grid-template-columns: 2fr 1fr; gap: var(--dgap); }
+.ngrid__side { display: grid; grid-template-rows: 1fr 1fr; gap: var(--dgap); }
+.ncard {
+  position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; text-decoration: none; color: inherit;
+  border-radius: 28px; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); transition: border-color .4s var(--ease);
+}
+.ncard:focus-visible { border-color: currentColor; outline: 2px solid var(--ink); outline-offset: 4px; }
+.ncard--feat { padding: 12px; }
+.ncard__media { position: relative; overflow: hidden; height: clamp(260px, 26vw, 400px); border-radius: 18px; background: var(--blue); display: grid; place-items: center; }
+.ncard__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ncard__photo {
+  position: relative; height: 92%; aspect-ratio: 1; object-fit: cover; object-position: 30% 30%;
+  -webkit-mask: url(assets/news2/mask-flower.svg) center/contain no-repeat; mask: url(assets/news2/mask-flower.svg) center/contain no-repeat;
+  transition: transform .5s ease;
+}
+.ncard__body { display: flex; flex-direction: column; gap: 14px; padding: clamp(18px, 1.8vw, 28px) clamp(10px, 1.2vw, 16px) clamp(10px, 1vw, 16px); }
+.ncard__meta { position: relative; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.ncard__meta time { opacity: .65; }
+.ntag { background: var(--t); color: var(--t-on, var(--ink)); padding: 5px 12px; border-radius: 999px; }
+.ncard__title { font-weight: 500; text-transform: uppercase; line-height: 1; letter-spacing: -.02em; }
+.ncard--feat .ncard__title { font-size: clamp(24px, 2.4vw, 34px); }
+.ncard__body p { font-size: clamp(15px, 1.1vw, 17px); line-height: 1.45; opacity: .75; }
+.ncard--sm { padding: clamp(20px, 2vw, 32px); gap: 14px; }
+.ncard--sm .ncard__title { position: relative; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.05; max-width: 15em; }
+.ncard__deco { position: absolute; z-index: -1; pointer-events: none; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+@media (max-width: 1000px) { .ngrid { grid-template-columns: 1fr; } .ngrid__side { grid-template-rows: none; } .ncard--sm { min-height: 200px; } }
+
+
+
+
+/* Новини: фото відступає від країв картки так само, як текст (один відступ --ni на всі картки) */
+.ncard { --ni: clamp(20px, 2vw, 32px); }
+.ncard--feat { padding: var(--ni); }
+.ncard--feat .ncard__body { padding: clamp(18px, 1.8vw, 28px) 0 0; }
+.ncard--sm { padding: var(--ni); }
+
+/* Ритм сторінки: один вертикальний відступ секцій (--sec-y) для блоків без власного фону і для «Про нас пишуть».
+   Проміжок між двома такими блоками = 2 × --sec-y, у ширину екрана, а не у висоту (vh) — не «пливе» від висоти вікна */
+:root { --sec-y: clamp(64px, 9vw, 140px); }
+.impact, .dirs, .projects, .rsch, .news, .partners, .media { padding-block: var(--sec-y); }
+
+/* Плитки напрямків — у мові решти карток сайту: радіус 28px і проміжок --dgap, як у «Впливу», «Проєктів», «Новин» */
+.dirs2 .dir-grid { gap: var(--dgap) !important; }
+.dirs2 .card-dir { border-radius: 28px !important; padding: clamp(24px, 2.6vw, 40px) !important; }
+.dirs2 .card-dir > h3 { font-size: clamp(26px, 2.8vw, 36px) !important; }
+
+/* Дослідження: заголовок належить лівій колонці (дослідження), зелена картка Agency — окремий блок на всю висоту */
+.rsch__col { display: flex; flex-direction: column; min-width: 0; }
+.rsch__col .sec-head { margin-bottom: var(--head-gap); }
+.rsch__col .research__list { flex: 1; }
+.rsch__col .h2 { font-size: clamp(36px, 4.2vw, 64px); }
+@media (max-width: 1000px) { .rsch__col .h2 { font-size: clamp(40px, 5.4vw, 84px); } }
+
+/* Низ сторінки: «Разом з нами» — компактна смуга логотипів між білим блоком «Про нас пишуть» і синім «Підтримати»,
+   а не окремий великий блок: менші відступи, щоб логотипи не губилися поруч із великою синьою секцією */
+.partners { padding-block: calc(var(--sec-y) * .6); }
+
+/* Заголовки карток проєктів — одного розміру (головна картка з цифрами не крупніша за решту) */
+.pgrid .pcard .pcard__title { font-size: clamp(26px, 2.3vw, 44px); }
+@media (max-width: 1180px) { .pgrid .pcard .pcard__title { font-size: clamp(30px, 3.4vw, 40px); } }
+@media (max-width: 760px) { .pgrid .pcard .pcard__title { font-size: 34px; } }
+
+/* «Що нового» — на білому полі, як «Про нас пишуть» */
+.news { background: var(--field); color: var(--on); }
+
+/* Hover новин — як на картках досліджень: під вмістом росте коло світлого тону кольору картки, рамка темнішає */
+.ncard { --c: var(--lime); }
+.ncard::before {
+  content: ""; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%);
+  width: 340%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--c) 22%, var(--field, #fff));
+  translate: -50% -50%; scale: 0; pointer-events: none; transition: scale .9s var(--ease);
+}
+.ncard:focus-visible { border-color: currentColor; }
+.ncard:focus-visible::before { scale: 1; }
+@media (hover: hover) { .ncard:hover { border-color: currentColor; } .ncard:hover::before { scale: 1; } }
+
+/* Шапка: видима відстань «Підтримати» → бургер така сама, як «УКР / ENG» → «Підтримати» (--hdr-gap);
+   лінії бургера вирівняні по правому краю контенту */
+.hdr__burger { margin-left: calc(clamp(20px, 1.7vw, 30px) - 40px - 10px); margin-right: -10px; }
+
+/* мобільний: «Про нас пишуть» — без примусової висоти на весь екран */
+@media (max-width: 760px) {
+  .media { min-height: 0; }
+}
+
+}
+}
+}
+}
+
+
+/* «Про нас» (референс 30ua.info): великий легкий текст на всю ширину з жирним акцентом; композиція — менша, внизу праворуч */
+.about__art { display: none; }
+.about__acc { font-weight: 700; }
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .about { padding-block: clamp(72px, 8vw, 140px); --aw: min(20vw, 34vh); }
+  .about__deco { display: none; }
+  .about__in { justify-items: center; text-align: center; }
+  .about__text { max-width: 20em; font-size: clamp(36px, 4.6vw, 84px); font-weight: 400; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+  .about__more { margin-top: clamp(40px, 4vw, 72px); }
+  .about__art { display: block; position: absolute; z-index: 0; width: var(--aw); aspect-ratio: 1; right: calc(var(--pad) + 4vw); bottom: clamp(56px, 6vw, 110px); pointer-events: none; }
+  .about__art .hs-burst { left: -2%; top: 0; }
+}
+
+
+/* ==========================================================
+   Hero зі скопійованого макета: текст зліва, колаж справа (старий sticky-hero приховано)
+   ========================================================== */
+.shero { background: var(--blue); color: #fff; }
+.shero__sticky { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--hdr) + 24px) 0 56px; }   /* hero — на всю висоту в'юпорта */
+.shero__in { width: 100%; }
+.shero__dome { display: none; }
+.shero__in { position: relative; }
+.shero__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
+.shero__text { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+.shero__h1 { font-weight: 500; text-transform: uppercase; font-size: clamp(52px, 8.4vw, 132px); line-height: .88; letter-spacing: -.035em; }
+.shero__star { width: .62em; height: .62em; vertical-align: .04em; }
+.shero__lead { display: flex; flex-direction: column; gap: 28px; max-width: 600px; }
+.shero__lead p { font-size: 20px; line-height: 1.45; }
+.shero__ctas { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; justify-self: start; }   /* дві кнопки однакової ширини */
+.shero__ctas .btn { justify-content: center; }
+@media (max-width: 560px) { .shero__ctas { grid-auto-flow: row; justify-self: stretch; } }
+.shero__art { min-width: 0; display: flex; justify-content: center; }
+.shero__collage { position: relative; width: 100%; max-width: 640px; flex: none; aspect-ratio: 515 / 565; }   /* без виходу за колонку — не лягає на текст */
+.shero__collage > * { position: absolute; display: block; will-change: transform; }
+.shero__photo { aspect-ratio: 1; object-fit: cover; object-position: 30% 30%;
+  -webkit-mask: url(assets/icons/clover.svg) center/contain no-repeat; mask: url(assets/icons/clover.svg) center/contain no-repeat; }
+.hero[hidden] + .about { margin-top: 0; background: var(--field); }
+/* дві колонки — текст і колаж поруч, кожен у своїй; вужче — колаж під текстом по центру */
+@media (min-width: 960px) {
+  .shero__in { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 72px); }
+  .shero__h1 { font-size: clamp(52px, 6.6vw, 120px); }
+  .shero__collage { max-width: 760px; width: min(100%, calc((100svh - var(--hdr) - 100px) * .911)); }   /* колаж не вищий за екран */
+}
+/* Лого над текстом «Про нас» */
+.about__logo { position: relative; width: clamp(200px, 19vw, 300px); margin-bottom: clamp(24px, 3vw, 44px); color: var(--blue); }
+.about__logo .logo-wm { width: 100%; }
+.about__shapes { display: none; }
+/* Перехід до «Про нас» (десктоп): hero 200svh, лаймовий пагорб росте знизу й накриває його (main.js); фігури колажу
+   розлітаються у «Про нас» у повному розмірі й лишаються навколо тексту */
+@media (min-width: 960px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  :root { --lap: 100vh; --lap: 100svh; }
+  .shero { height: 200vh; height: 200svh; }
+  .shero__sticky { position: sticky; top: 0; z-index: 2; height: 100vh; height: 100svh; min-height: 0; pointer-events: none; }   /* над лаймовим полем — фігури летять поверх нього */
+  .shero__dome { display: block; position: absolute; inset: 0; background: var(--lime); clip-path: circle(0 at 50% 200%); }   /* лаймовий пагорб росте знизу (main.js) */
+  .shero__text { pointer-events: auto; will-change: opacity, transform; }
+  /* «Про нас» вищий за екран: вміст і фігури закріплені (sticky) на додатковий скрол — за нього текст проявляється словами */
+  .hero[hidden] + .about { position: relative; z-index: 1; margin-top: calc(-1 * var(--lap)); height: 200vh; height: 200svh; display: block; background: var(--field); padding: 0; }
+  .hero[hidden] + .about .about__in { position: sticky; top: 0; height: 100vh; height: 100svh; align-content: center; padding: calc(var(--hdr) + 3vh) 0 5vh; box-sizing: border-box; }
+  .hero[hidden] + .about .about__text { max-width: min(20em, 56vw); font-size: clamp(28px, 3.5vw, 62px); }
+  .about__shapes { display: block; position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; z-index: 0; pointer-events: none; visibility: hidden; }
+  .about__shapes > * { position: absolute; display: block; }
+  .about__shapes > .about__extra { left: 0; top: 0; will-change: transform; }   /* нові форми позиціонує main.js (translate від лівого верхнього кута) */
+  .shero__collage > * { will-change: transform; }
+}
+@media (max-width: 959px) { .shero__collage { max-width: min(100%, 520px); } }
+@media (max-width: 760px) { .shero { padding-bottom: 48px; } .shero__lead p { font-size: 18px; } .shero__h1 { font-size: clamp(40px, 12.4vw, 84px); } }

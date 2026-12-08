@@ -313,9 +313,15 @@
   let leadP = -1;
   // гілка скрол-циклу (frame): прогрес → непрозорість кожного слова (лише коли прогрес змінився)
   const leadScrub = vh => {
-    const r = lead.getBoundingClientRect();
-    const a = vh, end = vh * .55 - r.height;   // верх тексту в кінці проявлення
-    const p = clamp((a - r.top) / Math.max(1, a - end));
+    let p;
+    if (about.classList.contains('is-pin')) {   // десктоп: «Про нас» закріплене — слова проявляються за додатковий скрол, поки блок стоїть
+      const ar = about.getBoundingClientRect();
+      p = clamp((-ar.top + vh * .05) / Math.max(1, ar.height - vh - vh * .1));
+    } else {
+      const r = lead.getBoundingClientRect();
+      const a = vh, end = vh * .55 - r.height;   // верх тексту в кінці проявлення
+      p = clamp((a - r.top) / Math.max(1, a - end));
+    }
     if (p === leadP) return;
     leadP = p;
     const n = leadWords.length, head = p * (n + LEAD_SOFT);
@@ -428,6 +434,8 @@
   const hdr = $('.hdr');
   const ftr = $('.ftr');
   const sections = $$('main > section, .ftr');
+  const shero = document.querySelector('.shero');
+  const shPin = matchMedia('(min-width: 960px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
   let pileRise = 0;   // наскільки купа фігур футера виросла над своєю зоною (рахує фізика нижче)
 
   const progress = el => {
@@ -444,7 +452,7 @@
     heroHp = hp;
     heroLensScroll(hp);
     let domeTop = vh;
-    if (!reduce) {
+    if (!reduce && !hero.hidden) {   // старий sticky-hero приховано — пагорб і обрізка «Про нас» не потрібні
       const cy = vh * 1.5, r = lerp(vh * .5, Math.hypot(vw / 2, cy) + 20, hp);
       domeTop = cy - r;
       heroDome.style.clipPath = `circle(${r.toFixed(1)}px at 50% ${cy.toFixed(1)}px)`;
@@ -455,6 +463,11 @@
       heroBottom.style.transform = t ? `translateY(${(30 * t).toFixed(1)}px)` : '';
       heroBottom.style.visibility = t >= 1 ? 'hidden' : '';
     }
+
+    // новий hero: де зараз верх лаймового пагорба (для теми шапки)
+    let shDomeTop = vh;
+    if (shero && shPin.matches) { const cy = vh * 1.5; shDomeTop = cy - lerp(vh * .5, Math.hypot(vw / 2, cy) + 20, progress(shero)); }
+    about.classList.toggle('is-pin', shPin.matches);
 
     // ПРО НАС: текст — словами за скролом
     if (leadWords.length) leadScrub(vh);
@@ -470,6 +483,16 @@
     for (let s of sections) {
       const r = s.getBoundingClientRect();
       if (r.top <= y && r.bottom > y) {
+        if (s === shero) {   // новий hero: шапка синя, доки пагорб не дійшов до неї, далі — лаймова, як «Про нас»
+          if (shDomeTop > y || !shPin.matches) { mark = scrollY < 8; theme = 'blue'; break; }
+          theme = 'field';
+          const field = about.style.getPropertyValue('--field');
+          lime = field.includes('--lime');
+          hdr.style.setProperty('--field', field);
+          hdr.style.setProperty('--on', about.style.getPropertyValue('--on'));
+          hdr.style.setProperty('--off', about.style.getPropertyValue('--off') || 'var(--ink)');
+          break;
+        }
         if (s === hero && domeTop > y) {
           mark = scrollY < 8;         // лише на самому верху в шапці зірка з «C»; щойно гортаємо — повне лого
           theme = 'blue';
@@ -1137,7 +1160,7 @@
     refresh();
     return { track, refresh };
   };
-  const sliders = new Map([$('#projects'), newsSec, mediaSec].filter(s => !s.hidden).map(s => [s, slider(s)]));
+  const sliders = new Map([$('#projects'), mediaSec].filter(s => !s.hidden).map(s => [s, slider(s)]));
 
   // Фільтр проєктів за напрямком: картки інших напрямків ховаємо, трек — на початок, видимі зʼявляються знову
   // (як при першій появі — у кадрі зліва направо). Пілюлі виходять по одній, як форми футера
@@ -1178,4 +1201,109 @@
     const a = ARROW[sp.textContent.trim()];
     if (a) { sp.parentElement.style.setProperty('--ax', a[0]); sp.parentElement.style.setProperty('--ay', a[1]); }
   });
+})();
+
+
+// Hero → «Про нас» (десктоп): лаймовий пагорб росте знизу, hero-текст гасне, фігури колажу розлітаються
+// у «Про нас» у повному розмірі. Коли пагорб залив екран, фігури з hero підміняються їхніми копіями в «Про нас»
+// (верх «Про нас» саме біля верху екрана, тож позиції збігаються) — і вони лишаються навколо тексту.
+(() => {
+  const shero = document.querySelector('.shero'), sticky = shero && shero.querySelector('.shero__sticky');
+  const about = document.getElementById('about');
+  if (!shero || !about) return;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const mq = matchMedia('(min-width: 960px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
+  const text = shero.querySelector('.shero__text'), dome = shero.querySelector('.shero__dome');
+  const pieces = [...shero.querySelectorAll('.shero__collage > *')];
+  // куди їде кожна фігура: центр у частках в'юпорта; розмір лишається колажним (за краями поля частково обрізано)
+  const TARGET = [[.97, .22], [.06, .20], [.98, .82], [.01, .50], [.06, .82], [.90, .50], [.20, .62]];
+  const KEEP = new Set([0, 2, 4]);   // у «Про нас» лишаються три фігури — решта розчиняється в польоті, щоб не захаращувати
+  const holder = about.insertBefore(Object.assign(document.createElement('div'), { className: 'about__shapes', ariaHidden: 'true' }), about.firstChild);
+  const clones = pieces.map((p, i) => { const c = p.cloneNode(true); c.removeAttribute('data-k'); c.style.cssText = ''; if (!KEEP.has(i)) c.hidden = true; return holder.appendChild(c); });
+  clones.forEach(c => c.decode && c.decode().catch(() => {}));   // фото-копія декодується наперед
+  // Поки «Про нас» закріплене, форми не стоять: колажні роз'їжджаються за краї (EXIT — куди, у частках в'юпорта), а нові, інші, повільно
+  // заїжджають збоку/знизу й до кінця закріплення не зупиняються. Малі, лише по краях поля — текст лишається головним.
+  const EXIT = { 0: [.2, -.5], 2: [.24, .4], 4: [-.26, .4] };
+  const EXTRA = [   // іконка, колір, ширина (vw), аспект, старт q, початок→кінець центру (частки в'юпорта), обертання
+    ['heart', 'pink', 8, 130 / 108, .02, [-.07, .26], [.11, .40], -16],
+    ['planet', 'green', 7.5, 152 / 96, .06, [.92, .02], [.88, .28], 14],
+    ['star', 'blue', 5.5, 1, .14, [1.06, .58], [.93, .64], 24],
+    ['drop', 'purple', 4.2, 83 / 127, .22, [.05, 1.12], [.06, .78], -12],
+    ['flower', 'coral', 6.5, 137 / 135, .30, [.95, 1.12], [.90, .84], 20],
+  ];
+  const extras = EXTRA.map(([icon, color]) => {
+    const e = document.createElement('span');
+    e.className = 'about__extra';
+    e.style.cssText = `background:var(--${color});-webkit-mask:url(assets/icons/${icon}.svg) center/contain no-repeat;mask:url(assets/icons/${icon}.svg) center/contain no-repeat`;
+    return holder.appendChild(e);
+  });
+  let base = [], on = false, raf = 0;
+
+  const measure = () => {
+    pieces.forEach(p => { p.style.transform = ''; });
+    const s = sticky.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+    base = pieces.map(p => { const r = p.getBoundingClientRect(); return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2, w: r.width, h: r.height }; });
+    clones.forEach((c, i) => {
+      const b = base[i], tg = TARGET[i % TARGET.length];
+      c.style.left = `${(tg[0] * vw - b.w / 2).toFixed(1)}px`; c.style.top = `${(tg[1] * vh - b.h / 2).toFixed(1)}px`;
+      c.style.width = `${b.w.toFixed(1)}px`; c.style.height = `${b.h.toFixed(1)}px`;
+    });
+  };
+  const reset = () => {
+    pieces.forEach(p => { p.style.transform = ''; p.style.opacity = ''; });
+    text.style.opacity = text.style.transform = text.style.visibility = '';
+    clones.forEach(c => { c.style.transform = ''; }); extras.forEach(e => { e.style.transform = 'scale(0)'; });
+    dome.style.clipPath = ''; about.style.clipPath = '';
+    sticky.style.visibility = ''; holder.style.visibility = '';
+  };
+  const frame = () => {
+    raf = 0;
+    if (!on) return;
+    const vw = innerWidth, vh = innerHeight;
+    const r0 = shero.getBoundingClientRect();
+    const hp = clamp(-r0.top / (r0.height - vh));
+    // пагорб: лаймове коло з центром нижче екрана росте від дуги до заливки екрана; «Про нас» видно лише в ньому
+    const cy = vh * 1.5, r = lerp(vh * .5, Math.hypot(vw / 2, cy) + 20, hp);
+    // q — прогрес закріпленого «Про нас» (0 → 1): колажні фігури роз'їжджаються, нові заїжджають
+    const ar = about.getBoundingClientRect(), q = clamp(-ar.top / Math.max(1, ar.height - vh));
+    clones.forEach((c, i) => {
+      const ex = EXIT[i]; if (!ex) return;
+      const e = clamp((q - .05) / .75), ee = e * e * (3 - 2 * e) * .6 + e * .4;
+      c.style.transform = ee ? `translate3d(${(ex[0] * vw * ee).toFixed(1)}px,${(ex[1] * vh * ee).toFixed(1)}px,0) rotate(${(ee * 25 * Math.sign(ex[0])).toFixed(1)}deg)` : '';
+    });
+    extras.forEach((el, i) => {
+      const [, , w, asp, t0, a, b, rot] = EXTRA[i], t = clamp((q - t0) / (1.12 - t0)), W = w * vw / 100, H = W / asp;
+      el.style.width = `${W.toFixed(1)}px`; el.style.height = `${H.toFixed(1)}px`;
+      const x = lerp(a[0], b[0], t) * vw - W / 2, y = lerp(a[1], b[1], t) * vh - H / 2;
+      el.style.transform = t ? `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(rot * t).toFixed(1)}deg)` : 'translate3d(0,-200%,0)';
+    });
+    dome.style.clipPath = `circle(${r.toFixed(1)}px at 50% ${cy.toFixed(1)}px)`;
+    about.style.clipPath = hp < 1 ? `circle(${r.toFixed(1)}px at 50% ${(cy - about.getBoundingClientRect().top).toFixed(1)}px)` : '';
+    // текст hero гасне за перші 30%
+    const t = clamp(hp / .3);
+    text.style.opacity = t ? (1 - t).toFixed(3) : '';
+    text.style.transform = t ? `translateY(${(30 * t).toFixed(1)}px)` : '';
+    text.style.visibility = t >= 1 ? 'hidden' : '';
+    // фігури: від свого місця в колажі до свого місця в «Про нас» (масштаб 1), з невеликою затримкою між ними
+    const done = hp >= 1;
+    pieces.forEach((p, i) => {
+      const e = ease(clamp((hp - .08 - i * .035) / .62)), tg = TARGET[i % TARGET.length], b = base[i];
+      p.style.transform = `translate3d(${((tg[0] * vw - b.x) * e).toFixed(1)}px,${((tg[1] * vh - b.y) * e).toFixed(1)}px,0)`;
+      p.style.opacity = KEEP.has(i) ? '' : (1 - clamp(e * 1.6)).toFixed(3);
+    });
+    sticky.style.visibility = done ? 'hidden' : '';
+    holder.style.visibility = hp > .75 ? 'visible' : 'hidden';   // копії проявляються заздалегідь під пагорбом — до підміни вже декодовані й замасковані
+  };
+  const kick = () => { raf ||= requestAnimationFrame(frame); };
+  const sync = () => {
+    on = mq.matches;
+    if (!on) { reset(); return; }
+    measure(); kick();
+  };
+  mq.addEventListener('change', sync);
+  addEventListener('resize', () => { if (on) { measure(); kick(); } });
+  addEventListener('scroll', kick, { passive: true });
+  document.fonts?.ready.then(() => { if (on) { measure(); kick(); } });
+  sync();
 })();
