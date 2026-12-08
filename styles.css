@@ -26,6 +26,7 @@
   --pad: clamp(64px, 4.2vw, 88px);
   --hdr: 100px;
   --ease: cubic-bezier(.2, .7, .1, 1);
+  --ease-fill: cubic-bezier(.4, .05, .35, 1);   /* кольорове коло на hover: м'який старт і довге гальмування */
   --ease-out: cubic-bezier(.22, 1, .36, 1);   /* крива футера: поява форм і рядків тексту */
   --bp-menu: 1180px;      /* до цієї ширини — бургер і мобільне меню (у @media — те саме число; JS читає токен) */
   --head-gap: clamp(24px, 2.4vw, 40px);   /* відстань від заголовка блоку до карток під ним — однакова на всьому сайті */
@@ -115,14 +116,14 @@ main:focus { outline: none; }
   font-family: var(--f-ui); font-weight: 600; font-size: 22px; white-space: nowrap; text-decoration: none;
   box-shadow: inset 0 0 0 1.5px currentColor;
   position: relative; isolation: isolate; overflow: hidden;
-  transition: color .35s var(--ease), transform .2s var(--ease);
+  transition: color .85s var(--ease-fill), transform .2s var(--ease);
   --fill: var(--ink); --fill-on: var(--paper);
 }
 .link::before {
   content: ""; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%);
   width: var(--d, 260%); aspect-ratio: 1; border-radius: 50%; background: var(--fill);
   translate: -50% -50%; scale: 0; pointer-events: none;
-  transition: scale .6s var(--ease);
+  transition: scale 1.1s var(--ease-fill);
 }
 .link__a { display: inline-block; transition: translate .45s var(--ease); }
 .link:focus-visible { color: var(--fill-on); --ring: var(--fill); }
@@ -177,12 +178,12 @@ main:focus { outline: none; }
 
 /* Ховер: коло іншого брендового кольору росте від точки входу курсора (--x/--y ставить скрипт)
    і стягується в точку виходу; фокус з клавіатури — від центру */
-.btn, .req__btn, .mcard { position: relative; isolation: isolate; overflow: hidden; transition: color .35s var(--ease), box-shadow .35s var(--ease), transform .2s var(--ease); }
+.btn, .req__btn, .mcard { position: relative; isolation: isolate; overflow: hidden; transition: color .85s var(--ease-fill), box-shadow .85s var(--ease-fill), transform .2s var(--ease); }
 :is(.btn, .req__btn, .mcard)::before {
   content: ""; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%);
   width: var(--d, 260%); aspect-ratio: 1; border-radius: 50%; background: var(--fill);
   translate: -50% -50%; scale: 0; pointer-events: none;
-  transition: scale .6s var(--ease);
+  transition: scale 1.1s var(--ease-fill);
 }
 :is(.btn, .req__btn, .mcard):focus-visible::before { scale: 1; }
 :is(.btn, .req__btn):focus-visible { color: var(--fill-on); }
@@ -477,7 +478,7 @@ main:focus { outline: none; }
   content: ""; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%);
   width: 340%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--c) var(--tint, 20%), var(--paper));
   translate: -50% -50%; scale: 0; pointer-events: none;
-  transition: scale .9s var(--ease);
+  transition: scale 1.6s var(--ease-fill);
 }
 .dir[data-dir="intersection"] { --tint: 26%; }   /* лайм світлий — тон густіший, щоб читався так само */
 .dir:focus-visible { border-color: currentColor; }
@@ -570,14 +571,14 @@ html:not(.js) .ptabs { display: none; }
   position: relative; isolation: isolate; overflow: hidden; flex: none; display: grid; place-items: center;
   width: 64px; height: 64px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor;
   font-family: var(--f-ui); font-size: 22px; line-height: 1;
-  transition: color .35s var(--ease), opacity .35s var(--ease), transform .2s var(--ease);
+  transition: color .85s var(--ease-fill), opacity .35s var(--ease), transform .2s var(--ease);
   --fill: var(--ink); --fill-on: var(--paper); --d: 220%;
 }
 .abtn::before {
   content: ""; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%);
   width: var(--d); aspect-ratio: 1; border-radius: 50%; background: var(--fill);
   translate: -50% -50%; scale: 0; pointer-events: none;
-  transition: scale .6s var(--ease);
+  transition: scale 1.1s var(--ease-fill);
 }
 /* на кольоровому полі — колір тексту секції (на лаймі: чорнильне коло, стрілка лаймова) */
 [data-theme="field"] .abtn { --fill: var(--on); --fill-on: var(--field); }
@@ -734,7 +735,7 @@ html:not(.js) .ptabs { display: none; }
   content: ""; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%);
   width: 340%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--c) 20%, var(--paper));
   translate: -50% -50%; scale: 0; pointer-events: none;
-  transition: scale .9s var(--ease);   /* поверхня велика — коло росте повільніше, ніж у кнопці */
+  transition: scale 1.6s var(--ease-fill);   /* поверхня велика — коло росте повільніше, ніж у кнопці */
 }
 .newscard:has(.newscard__link:focus-visible)::after { scale: 1; }
 .newscard:has(.newscard__link:focus-visible)::before { border-color: var(--ink); }
@@ -1043,17 +1044,21 @@ body:has(.ftr__shapes.is-dragging) { user-select: none; -webkit-user-select: non
 .rrow {
   display: flex; align-items: center; gap: 20px; padding: clamp(16px, 1.4vw, 24px); border-radius: 28px;
   border: 1px solid color-mix(in srgb, currentColor 28%, transparent); text-decoration: none;
-  position: relative; isolation: isolate; overflow: clip; transition: border-color .4s var(--ease);
+  position: relative; isolation: isolate; overflow: clip; transition: border-color 1s var(--ease-fill);
 }
 .rrow::before {
   content: ""; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%);
   width: 340%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--c) 22%, var(--paper));
-  translate: -50% -50%; scale: 0; pointer-events: none; transition: scale .9s var(--ease);
+  translate: -50% -50%; scale: 0; pointer-events: none; transition: scale 1.6s var(--ease-fill);
 }
 .rrow:focus-visible { border-color: currentColor; }
 .rrow:focus-visible::before { scale: 1; }
 @media (hover: hover) { .rrow:hover { border-color: currentColor; } .rrow:hover::before { scale: 1; } }
-.rrow__ico { flex: none; width: 56px; aspect-ratio: 1; color: var(--c); --hole: var(--paper); }
+.rrow__ico { flex: none; width: 56px; aspect-ratio: 1; color: var(--c); --hole: var(--paper); transition: transform 1.5s var(--ease-fill); }
+.rrow__t { transition: translate 1.3s var(--ease-fill); }
+.rrow__tag { transition: translate 1.3s var(--ease-fill), color .85s var(--ease-fill), background-color .85s var(--ease-fill); }
+.rrow:focus-visible .rrow__ico { transform: rotate(12deg) scale(1.08); }
+@media (hover: hover) { .rrow:hover .rrow__ico { transform: rotate(12deg) scale(1.08); } .rrow:hover .rrow__t { translate: 6px 0; } .rrow:hover .rrow__tag { translate: -4px 0; } }
 .rrow__t { flex: 1; display: grid; gap: 4px; font-weight: 500; font-size: clamp(18px, 1.6vw, 26px); line-height: 1.05; text-transform: uppercase; }
 .rrow__t small { font-size: 14px; font-weight: 400; opacity: .65; }
 .rrow__tag { pointer-events: none; }
@@ -1201,7 +1206,7 @@ body:has(.ftr__shapes.is-dragging) { user-select: none; -webkit-user-select: non
 .ncard::before {
   content: ""; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%);
   width: 340%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--c) 22%, var(--field, #fff));
-  translate: -50% -50%; scale: 0; pointer-events: none; transition: scale .9s var(--ease);
+  translate: -50% -50%; scale: 0; pointer-events: none; transition: scale 1.6s var(--ease-fill);
 }
 .ncard:focus-visible { border-color: currentColor; }
 .ncard:focus-visible::before { scale: 1; }
